@@ -1,0 +1,31 @@
+<html>
+    <head>
+        <title>Получение ip</title>
+    </head>
+    <body>
+        <form method="post" action="">
+            <label for="input_string">Введите строку:</label><br>
+            <input type="text" id="input_string" name="input_string" placeholder="Введите текст тут" required><br><br>
+            <input type="submit" value="получить">
+        </form>
+        <?php
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['input_string'])) {
+            $input_string = $_POST['input_string'];
+            
+            // Регулярка для поиска IPшников
+            $pattern = '/\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b/';
+            // \b - граница слова, ?: - не захватывающая гр., {1,3} - квантификатор от 1 до 3 повторов для диапазона, {3} - квантификатор для скобки, 
+            preg_match_all($pattern, $input_string, $matches);
+            
+            if (!empty($matches[0])) {
+                echo "Найденные IP:";
+                foreach ($matches[0] as $ip) {
+                    echo "$ip";
+                }
+            } else {
+                echo "IP не найдены в введенной строке.";
+            }
+        }
+        ?>
+    </body>
+</html>
